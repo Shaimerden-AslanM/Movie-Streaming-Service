@@ -1,0 +1,38 @@
+{
+  "_id": { "$oid": "67b4a1001c2d3e4f5a6b7c01" },
+  "email": "aruzhan.bekova@example.com",
+  "displayName": "Aruzhan Bekova",
+  "passwordHash": "$2b$12$KIX9vQm2u5T1pL8rW3zNeO8xF4jH6kM2nP9qR1sT7uV0wX2yZ4aB6",
+  "country": "KZ",
+  "preferredLanguage": "en",
+  "createdAt": { "$date": "2025-01-12T09:15:00Z" },
+  "currentSubscription": {
+    "subscriptionId": { "$oid": "67b4a5001c2d3e4f5a6b7c42" },
+    "planCode": "premium",
+    "status": "active",
+    "maxResolution": "4K",
+    "maxStreams": 4,
+    "priceMonthlyUsd": 15.99,
+    "startedAt": { "$date": "2026-02-01T00:00:00Z" },
+    "renewsAt": { "$date": "2026-03-01T00:00:00Z" },
+    "autoRenew": true
+  },
+  "subscriptionHistory": [
+    {
+      "subscriptionId": { "$oid": "67b4a5001c2d3e4f5a6b7c41" },
+      "planCode": "standard",
+      "status": "expired",
+      "priceMonthlyUsd": 10.99,
+      "startedAt": { "$date": "2025-01-12T09:20:00Z" },
+      "endedAt": { "$date": "2026-02-01T00:00:00Z" }
+    }
+  ],
+  "watchlist": [
+    {
+      "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+      "title": "Dune: Part Two",
+      "posterUrl": "https://cdn.streamflix.example/posters/dune-part-two.jpg",
+      "addedAt": { "$date": "2026-02-10T18:40:00Z" }
+    }
+  ]
+}

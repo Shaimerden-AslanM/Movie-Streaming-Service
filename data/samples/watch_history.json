@@ -1,0 +1,16 @@
+{
+  "_id": { "$oid": "67b4a3001c2d3e4f5a6b7c20" },
+  "userId": { "$oid": "67b4a1001c2d3e4f5a6b7c01" },
+  "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+  "titleSnapshot": {
+    "title": "Dune: Part Two",
+    "posterUrl": "https://cdn.streamflix.example/posters/dune-part-two.jpg",
+    "durationSec": 9960,
+    "type": "movie"
+  },
+  "progressSec": 4320,
+  "completed": false,
+  "deviceType": "smart_tv",
+  "startedAt": { "$date": "2026-02-18T18:30:00Z" },
+  "lastWatchedAt": { "$date": "2026-02-18T19:42:00Z" }
+}

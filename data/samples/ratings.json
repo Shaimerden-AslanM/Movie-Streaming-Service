@@ -1,0 +1,10 @@
+{
+  "_id": { "$oid": "67b4a4001c2d3e4f5a6b7c30" },
+  "userId": { "$oid": "67b4a1001c2d3e4f5a6b7c01" },
+  "userDisplayName": "Aruzhan Bekova",
+  "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+  "score": 5,
+  "comment": "Stunning cinematography and sound design from start to finish.",
+  "createdAt": { "$date": "2026-02-18T20:10:00Z" },
+  "updatedAt": { "$date": "2026-02-18T20:10:00Z" }
+}
