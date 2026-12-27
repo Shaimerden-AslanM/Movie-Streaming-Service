@@ -1,10 +1,11 @@
 # StreamFlix — Movie Streaming Service (MongoDB Data Model)
 
-Semester project repository for **NoSQL Databases / MongoDB** (Astana IT University).
+Semester project repository for **NoSQL Databases / MongoDB** (Astana IT University, Group **BDA-2510**).  
+**Team:** Aslan Shaimerden, Aisultan Tulbay, Sabyrzhan Altynbek.
 
 ## Domain
 **Topic #6: Movie Streaming Service**  
-Main conceptual entities: `Users`, `Subscriptions`, `Titles`, `WatchHistory`, `Ratings`.
+Conceptual entities (7): `Users`, `Profiles`, `Subscriptions`, `Titles`, `Episodes`, `WatchHistory`, `Ratings` (+ daily view analytics).
 
 ## Repository Structure
 ```text
@@ -12,28 +13,31 @@ movie-streaming-mongodb/
 ├── README.md
 ├── docs/
 │   └── a3/
-│       ├── erd.png          # Conceptual Entity-Relationship Diagram
-│       ├── erd.drawio       # Editable draw.io source for ERD
-│       ├── crd.png          # MongoDB Collection Relationship Diagram
-│       └── crd.drawio       # Editable draw.io source for CRD
+│       ├── erd.png               # Conceptual Entity-Relationship Diagram (7 entities)
+│       ├── erd.drawio            # Editable draw.io source for ERD
+│       ├── crd.png               # MongoDB Collection Relationship Diagram (6 collections)
+│       └── crd.drawio            # Editable draw.io source for CRD
 ├── data/
 │   └── samples/
-│       ├── users.json       # Sample user with embedded subscription & bounded watchlist
-│       ├── titles.json      # Sample title with Computed ratingStats & Subset recentReviews
-│       ├── watch_history.json # Sample watch progress with Extended Reference titleSnapshot
-│       └── ratings.json     # Sample user rating & review document
+│       ├── users.json            # Embedded currentSubscription, capped history & up to 5 profiles
+│       ├── titles.json           # Polymorphic movie/series, Computed ratingStats & Subset recentReviews
+│       ├── episodes.json         # Referenced episodes for series with Extended Reference seriesTitle
+│       ├── watch_history.json    # Per-profile playback progress with Extended Reference titleSnapshot
+│       ├── ratings.json          # Full ratings/reviews archive referencing users & titles
+│       └── title_daily_stats.json # Bucket pattern: 1 doc per title per day with hourly view counts
 └── scripts/
-    └── setup.js             # mongosh script to seed sample docs, create indexes & run top-3 queries
+    └── setup.js                  # mongosh script with $jsonSchema validators, indexes, samples & queries
 ```
 
-## MongoDB Collections Overview
-1. **`users`** — Profile details, embedded `currentSubscription`, bounded `subscriptionHistory` (max 24 entries), and bounded `watchlist` (max 200 items).
-2. **`titles`** — Movie/series metadata, embedded `genres` & `cast`, **Computed** `ratingStats` & `viewsCount`, and **Subset** `recentReviews` (capped at 5 latest reviews).
-3. **`watch_history`** — Unbounded viewing progress collection referencing `users` and `titles`, enriched with **Extended Reference** `titleSnapshot` for zero-`$lookup` "Continue Watching" queries.
-4. **`ratings`** — Full collection of user ratings and reviews referencing `users` and `titles` (unique index on `{ userId: 1, titleId: 1 }`).
+## Design Patterns Applied
+1. **Computed + Subset** (`titles.ratingStats`, `titles.viewsCount`, `titles.recentReviews` capped at 5)
+2. **Extended Reference** (`watch_history.titleSnapshot`, `episodes.seriesTitle`, `ratings.userDisplayName`, `users.profiles[].watchlist`)
+3. **Polymorphic** (`titles` stores both `movie` and `series` documents with type-specific fields)
+4. **Bucket** (`title_daily_stats` aggregates hourly & daily views per title into one document/day)
+5. **Schema Versioning** (`schemaVersion: 1` on every collection + MongoDB `$jsonSchema` validation)
 
 ## Quick Start (MongoDB Compass / `mongosh`)
-Open `>_MONGOSH` in MongoDB Compass or run:
+Open `>_MONGOSH` in MongoDB Compass and paste `scripts/setup.js`, or run:
 ```bash
 mongosh scripts/setup.js
 ```

@@ -1,0 +1,16 @@
+{
+  "_id": { "$oid": "67b4a6001c2d3e4f5a6b7c60" },
+  "schemaVersion": 1,
+  "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+  "title": "Dune: Part Two",
+  "date": { "$date": "2026-02-18T00:00:00Z" },
+  "totalViews": 14820,
+  "completedViews": 11340,
+  "avgWatchRatio": 0.86,
+  "hourlyViews": {
+    "18": 1420,
+    "19": 2310,
+    "20": 3180,
+    "21": 2890
+  }
+}

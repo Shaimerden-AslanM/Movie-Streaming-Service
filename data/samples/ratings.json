@@ -1,5 +1,6 @@
 {
   "_id": { "$oid": "67b4a4001c2d3e4f5a6b7c30" },
+  "schemaVersion": 1,
   "userId": { "$oid": "67b4a1001c2d3e4f5a6b7c01" },
   "userDisplayName": "Aruzhan Bekova",
   "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },

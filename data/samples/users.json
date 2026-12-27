@@ -1,10 +1,10 @@
 {
   "_id": { "$oid": "67b4a1001c2d3e4f5a6b7c01" },
+  "schemaVersion": 1,
   "email": "aruzhan.bekova@example.com",
   "displayName": "Aruzhan Bekova",
   "passwordHash": "$2b$12$KIX9vQm2u5T1pL8rW3zNeO8xF4jH6kM2nP9qR1sT7uV0wX2yZ4aB6",
   "country": "KZ",
-  "preferredLanguage": "en",
   "createdAt": { "$date": "2025-01-12T09:15:00Z" },
   "currentSubscription": {
     "subscriptionId": { "$oid": "67b4a5001c2d3e4f5a6b7c42" },
@@ -27,12 +27,29 @@
       "endedAt": { "$date": "2026-02-01T00:00:00Z" }
     }
   ],
-  "watchlist": [
+  "profiles": [
     {
-      "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
-      "title": "Dune: Part Two",
-      "posterUrl": "https://cdn.streamflix.example/posters/dune-part-two.jpg",
-      "addedAt": { "$date": "2026-02-10T18:40:00Z" }
+      "profileId": { "$oid": "67b4a1101c2d3e4f5a6b7c01" },
+      "name": "Aruzhan",
+      "isKids": false,
+      "maxAgeRating": "TV-MA",
+      "preferredLanguage": "en",
+      "watchlist": [
+        {
+          "titleId": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+          "title": "Dune: Part Two",
+          "posterUrl": "https://cdn.streamflix.example/posters/dune-part-two.jpg",
+          "addedAt": { "$date": "2026-02-10T18:40:00Z" }
+        }
+      ]
+    },
+    {
+      "profileId": { "$oid": "67b4a1101c2d3e4f5a6b7c02" },
+      "name": "Arman (Kids)",
+      "isKids": true,
+      "maxAgeRating": "PG",
+      "preferredLanguage": "ru",
+      "watchlist": []
     }
   ]
 }

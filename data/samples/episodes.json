@@ -1,0 +1,14 @@
+{
+  "_id": { "$oid": "67b4a2501c2d3e4f5a6b7c50" },
+  "schemaVersion": 1,
+  "seriesId": { "$oid": "67b4a2001c2d3e4f5a6b7c11" },
+  "seriesTitle": "Severance",
+  "seasonNumber": 1,
+  "episodeNumber": 1,
+  "title": "Good News About Hell",
+  "durationSec": 3420,
+  "synopsis": "Mark is promoted to lead a team of employees who have surgically separated their work and personal memories.",
+  "videoManifestUrl": "https://cdn.streamflix.example/streams/severance/s01e01/master.m3u8",
+  "airDate": { "$date": "2022-02-18T00:00:00Z" },
+  "viewsCount": 192340
+}

@@ -1,5 +1,6 @@
 {
   "_id": { "$oid": "67b4a2001c2d3e4f5a6b7c10" },
+  "schemaVersion": 1,
   "title": "Dune: Part Two",
   "type": "movie",
   "releaseYear": 2024,
